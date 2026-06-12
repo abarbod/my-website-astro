@@ -1,0 +1,39 @@
+# Ahmed Barabbud
+
+> Riyadh-based IT & ERP leader, software engineer, and PMP-certified delivery manager. I design and ship ERP systems, custom SaaS, ZATCA Phase 2 e-invoicing compliance, and cloud infrastructure for Saudi businesses. Site is bilingual (English + Arabic).
+
+Ahmed Barabbud (أحمد باربود) has 8+ years building production systems: a custom Laravel ERP that cut order-processing time 40%, lifted production efficiency 30%, and supported 120% revenue growth; a hybrid cloud (Oracle Cloud + AWS); a fair-distribution scheduling algorithm (~700 units/day); and multiple SaaS products. He runs delivery as a portfolio across a multi-branch group. PMP certified (PMI).
+
+## Key facts
+- Name: Ahmed Barabbud (أحمد باربود)
+- Location: Riyadh, Saudi Arabia
+- Role: IT & ERP Leader, Software Engineer, PMP-certified delivery manager
+- Expertise: ERP, Odoo, ZATCA Phase 2 e-invoicing, digital transformation, program/portfolio management, Laravel, Python, AWS, Oracle Cloud, multi-tenant SaaS
+- Languages: English, Arabic
+- Email: ahmedbarabbud@gmail.com
+
+## Pages (English)
+- Home: https://ahmedbarabbud.com/
+- Services: https://ahmedbarabbud.com/services
+- Projects / case studies: https://ahmedbarabbud.com/projects
+- Experience: https://ahmedbarabbud.com/experience
+- Résumé: https://ahmedbarabbud.com/resume
+- Blog: https://ahmedbarabbud.com/blog
+- About: https://ahmedbarabbud.com/about
+- Contact: https://ahmedbarabbud.com/contact
+
+## Pages (Arabic / العربية)
+- الرئيسية: https://ahmedbarabbud.com/ar
+- الخدمات: https://ahmedbarabbud.com/ar/services
+- نبذة عني: https://ahmedbarabbud.com/ar/about
+- تواصل: https://ahmedbarabbud.com/ar/contact
+
+## Selected products built
+- AirSynthix: AI crew-scheduling SaaS for airlines (OR-Tools optimization, multi-regulation compliance).
+- Saj (sajapp.com): Arabic-first WhatsApp ordering SaaS for restaurants and cafés in Saudi Arabia.
+- MySheetAPI (mysheetapi.com): turns Google Sheets into secure REST APIs.
+- ZATCA Phase 2: Saudi e-invoicing integration plus a bilingual compliance-monitoring platform for SMEs.
+
+## Profiles
+- LinkedIn: https://www.linkedin.com/in/abarbod
+- GitHub: https://github.com/abarbod

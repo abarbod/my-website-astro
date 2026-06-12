@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Brand theme (Tailwind v4) — defines primary/secondary used across the site */
+@theme {
+  --color-primary: #1d4ed8;   /* blue-700 */
+  --color-primary-dark: #1e40af;
+  --color-secondary: #0f172a; /* slate-900 */
+  --color-accent: #0ea5e9;    /* sky-500 */
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", "Tahoma", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+/* Display font on headings + the hero (Latin) */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Arabic / RTL typography — switch the whole document to the Arabic face */
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] .font-display {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+::selection { background: color-mix(in srgb, var(--color-primary) 20%, transparent); }
+
+/* Handwritten signature mark for the personal-brand section */
+.signature { font-family: "Caveat", cursive; }
+
+body {
+  background: #ffffff;
+  color: var(--color-secondary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  color: var(--color-secondary);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Accessible focus ring for keyboard users across all interactive elements */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip-to-content link: visually hidden until focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Brand utilities */
+.text-gradient {
+  background: linear-gradient(120deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Subtle entrance animation, disabled for reduced-motion users */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+/* Guard against horizontal overflow (notably from decorative/RTL elements).
+   `clip` avoids creating a scroll container, so the sticky navbar keeps working. */
+html, body { overflow-x: clip; max-width: 100%; }
+img, video { max-width: 100%; }
+
+/* Print: strip chrome so the résumé page prints clean to PDF */
+@media print {
+  nav, footer, .skip-link, .no-print { display: none !important; }
+  main { padding: 0 !important; }
+  body { background: #fff !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+  .print-tight { padding-top: 0 !important; }
+}
+
+/* Readable defaults for blog/article prose */
+.prose-content :where(h2) { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
+.prose-content :where(h3) { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+.prose-content :where(p, ul, ol) { margin: 0.75rem 0; line-height: 1.75; color: #334155; }
+.prose-content :where(ul, ol) { padding-left: 1.25rem; }
+.prose-content :where(li) { margin: 0.35rem 0; }
+.prose-content :where(a) { color: var(--color-primary); text-decoration: underline; }
+.prose-content :where(code) { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.9em; }

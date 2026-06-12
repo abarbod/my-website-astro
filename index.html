@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Barabuod - Senior Software Developer & IT Manager</title>
+    <meta name="description" content="Senior Software Developer & IT Manager specializing in enterprise systems, team leadership, and scalable architecture for Fortune 500 companies and tech startups.">
+    <meta property="og:title" content="Ahmed Barabuod - Senior Software Developer & IT Manager">
+    <meta property="og:description" content="Building enterprise-grade software solutions and leading development teams for growing tech companies.">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-light: #3b82f6;
+            --primary-blue-dark: #1d4ed8;
+            --dark-gray: #1e293b;
+            --dark-gray-light: #334155;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --text-gray: #64748b;
+            --text-light: #94a3b8;
+            --white: #ffffff;
+            --accent-orange: #f97316;
+            --accent-green: #10b981;
+            --gradient-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+            --gradient-subtle: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--medium-gray);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-nav:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+            position: relative;
+            padding-top: 5rem;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text .highlight {
+            color: var(--primary-blue);
+        }
+
+        .hero-text .tagline {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Profile Card */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--medium-gray);
+            transition: all 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15);
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .profile-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: var(--text-gray);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-alt {
+            background: var(--light-gray);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .timeline {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .timeline-item {
+            padding: 1.5rem 0;
+            border-left: 3px solid var(--primary-blue);
+            padding-left: 2rem;
+            margin-left: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 2rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            box-shadow: 0 0 0 4px var(--white);
+        }
+
+        .timeline-year {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .about-text h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--medium-gray);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-blue);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .service-description {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            color: var(--text-gray);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--medium-gray);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--medium-gray);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .project-image {
+            height: 200px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .project-description {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .project-metrics {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .metric-badge {
+            background: var(--light-gray);
+            color: var(--primary-blue);
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .project-details {
+            border-top: 1px solid var(--medium-gray);
+            padding-top: 1.5rem;
+        }
+
+        .project-detail {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .detail-text {
+            color: var(--text-gray);
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--medium-gray);
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: var(--gradient-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-blue);
+        }
+
+        .blog-content {
+            padding: 2rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-date {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        .blog-category {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .blog-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+            line-height: 1.3;
+        }
+
+        .blog-excerpt {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .read-more:hover {
+            transform: translateX(5px);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .contact-form h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--medium-gray);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-details h4 {
+            color: var(--dark-gray);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: var(--text-gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--light-gray);
+            border: 1px solid var(--medium-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--dark-gray-light);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .services-grid,
+            .projects-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--primary-blue);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#home" class="logo">Ahmed Barabuod</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#contact" class="cta-nav">Book Consultation</a>
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>
+                        Senior Software Developer & <span class="highlight">IT Manager</span>
+                    </h1>
+                    <p class="tagline">
+                        Building enterprise-grade software solutions for growing tech companies. Specialized in scalable architectures, team leadership, and complex system integrations that drive business growth.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Systems Built</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Enterprise Clients</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">8+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                    </div>
+                    <div class="hero-cta">
+                        <a href="#services" class="btn btn-primary">
+                            View Services →
+                        </a>
+                        <a href="#projects" class="btn btn-secondary">
+                            Success Stories
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="profile-card">
+                        <div class="profile-avatar">AB</div>
+                        <div class="profile-info">
+                            <h3>Ahmed Barabuod</h3>
+                            <p>Senior Developer & IT Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">About Me</div>
+                <h2 class="section-title">Senior Developer & Technical Leader</h2>
+                <p class="section-subtitle">
+                    A seasoned software engineer and IT manager specializing in enterprise-grade solutions. Trusted by Fortune 500 companies and growing tech startups to lead complex development projects and build scalable systems.
+                </p>
+            </div>
+            <div class="about-content">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2017-2019</div>
+                        <div class="timeline-title">Full-Stack Developer</div>
+                        <div class="timeline-description">
+                            Started as a developer building web applications and learning enterprise software architecture. Mastered modern frameworks and database design.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2019-2021</div>
+                        <div class="timeline-title">Senior Developer & Team Lead</div>
+                        <div class="timeline-description">
+                            Led development teams on complex projects. Specialized in microservices architecture, API design, and scalable cloud solutions for growing companies.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2021-2023</div>
+                        <div class="timeline-title">IT Manager & Solutions Architect</div>
+                        <div class="timeline-description">
+                            Managed technical teams and designed enterprise software systems. Built custom ERP solutions and integrated complex third-party systems for major clients.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023-Present</div>
+                        <div class="timeline-title">Senior Consultant & Technical Director</div>
+                        <div class="timeline-description">
+                            Leading large-scale software projects for Fortune 500 companies. Specializing in digital transformation, system integration, and technical strategy.
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Technical Expertise & Leadership</h3>
+                    <p>
+                        As a senior software engineer and IT manager, I specialize in building enterprise-grade systems that scale. My expertise spans full-stack development, cloud architecture, DevOps, and team leadership. Fortune 500 companies and rapidly growing startups seek me out for complex technical challenges.
+                    </p>
+                    <p>
+                        I lead development teams, architect scalable solutions, and ensure successful project delivery. From microservices and API design to database optimization and cloud migration, I handle the full spectrum of modern software development challenges.
+                    </p>
+                    <p>
+                        Based in Saudi Arabia's thriving tech scene, I work with companies globally, helping them build robust software systems, optimize development processes, and scale their technical teams effectively.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Technical Services</div>
+                <h2 class="section-title">Enterprise Software Development</h2>
+                <p class="section-subtitle">
+                    Full-stack development, system architecture, and technical leadership for companies building scalable software solutions
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3 class="service-title">Enterprise Web Applications</h3>
+                    <p class="service-description">
+                        Full-stack development of scalable web applications using modern frameworks. From complex business logic to high-performance APIs that handle millions of requests.
+                    </p>
+                    <ul class="service-features">
+                        <li>React, Vue.js & Next.js Expertise</li>
+                        <li>Node.js, Python & PHP Backends</li>
+                        <li>Microservices Architecture</li>
+                        <li>Database Design & Optimization</li>
+                        <li>Cloud Deployment & DevOps</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Start Project</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3 class="service-title">Custom ERP & Business Systems</h3>
+                    <p class="service-description">
+                        Enterprise resource planning systems built from scratch. Complex workflows, real-time data processing, and integrations with existing business tools.
+                    </p>
+                    <ul class="service-features">
+                        <li>Custom Workflow Engines</li>
+                        <li>Real-time Data Processing</li>
+                        <li>Advanced Reporting & Analytics</li>
+                        <li>Third-party API Integrations</li>
+                        <li>Role-based Access Control</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Build System</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3 class="service-title">System Architecture & Technical Leadership</h3>
+                    <p class="service-description">
+                        Lead your development team and design scalable system architectures. Code reviews, technical mentoring, and establishing development best practices.
+                    </p>
+                    <ul class="service-features">
+                        <li>System Design & Architecture</li>
+                        <li>Team Leadership & Mentoring</li>
+                        <li>Code Review & Quality Assurance</li>
+                        <li>Performance Optimization</li>
+                        <li>DevOps & CI/CD Implementation</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Lead Team</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3 class="service-title">Technology Strategy & Business Integration</h3>
+                    <p class="service-description">
+                        Bridge technical capabilities with business requirements. Technology roadmaps, vendor selection, and digital transformation planning for growing companies.
+                    </p>
+                    <ul class="service-features">
+                        <li>Technology Roadmap Planning</li>
+                        <li>Vendor & Tool Selection</li>
+                        <li>Digital Transformation Strategy</li>
+                        <li>Budget & Resource Planning</li>
+                        <li>Risk Assessment & Mitigation</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Strategy</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section id="projects" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Success Stories</div>
+                <h2 class="section-title">Enterprise Projects & Technical Achievements</h2>
+                <p class="section-subtitle">
+                    Complex software systems built for Fortune 500 companies, tech startups, and growing enterprises
+                </p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🏭</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Enterprise Manufacturing ERP - Fortune 500 Client</h3>
+                        <p class="project-description">
+                            Led a team of 8 developers to build a comprehensive ERP system for a multinational manufacturing company. Microservices architecture handling 100K+ transactions daily with real-time inventory tracking across 15 countries.
+                        </p>
+                        <div class="project-metrics">
+                            <span class="metric-badge">100K+ Daily Transactions</span>
+                            <span class="metric-badge">15 Countries</span>
+                            <span class="metric-badge">8-Person Dev Team</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-detail">
+                                <span class="detail-label">Role:</span> <span class="detail-text">Technical Lead & Solutions Architect</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Tech Stack:</span> <span class="detail-text">Node.js, React, PostgreSQL, Docker, AWS</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Outcome:</span> <span class="detail-text">40% efficiency increase, real-time global operations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">🛒</div>
+                    <div class="project-content">
+                        <h3 class="project-title">High-Traffic E-commerce Platform - Regional Leader</h3>
+                        <p class="project-description">
+                            Architected and built a scalable e-commerce platform serving 2M+ users across GCC. Led technical team through complete system redesign, implementing advanced caching, CDN, and auto-scaling infrastructure.
+                        </p>
+                        <div class="project-metrics">
+                            <span class="metric-badge">2M+ Active Users</span>
+                            <span class="metric-badge">500% Performance Boost</span>
+                            <span class="metric-badge">99.9% Uptime</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-detail">
+                                <span class="detail-label">Role:</span> <span class="detail-text">Senior Developer & IT Manager</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Tech Stack:</span> <span class="detail-text">Vue.js, Laravel, Redis, MySQL, CloudFlare</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Outcome:</span> <span class="detail-text">Regional market leadership, 300% revenue growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">📊</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Real-time Analytics Engine - Tech Unicorn</h3>
+                        <p class="project-description">
+                            Built a real-time data processing system handling 50M+ events per day for a fast-growing tech startup. Designed distributed architecture with Kafka, Redis, and custom algorithms for instant insights.
+                        </p>
+                        <div class="project-metrics">
+                            <span class="metric-badge">50M+ Events/Day</span>
+                            <span class="metric-badge">Sub-second Processing</span>
+                            <span class="metric-badge">Distributed System</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-detail">
+                                <span class="detail-label">Role:</span> <span class="detail-text">Senior Backend Engineer & System Architect</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Tech Stack:</span> <span class="detail-text">Python, Kafka, Redis, InfluxDB, Kubernetes</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Outcome:</span> <span class="detail-text">Real-time decision making, 85% faster insights</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🏥</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Healthcare Management System</h3>
+                        <p class="project-description">
+                            Developed a comprehensive patient management system for a healthcare provider, including appointment scheduling, medical records, and billing integration.
+                        </p>
+                        <div class="project-metrics">
+                            <span class="metric-badge">50% Less Paperwork</span>
+                            <span class="metric-badge">30% Time Savings</span>
+                            <span class="metric-badge">HIPAA Compliant</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-detail">
+                                <span class="detail-label">Challenge:</span> <span class="detail-text">Manual record keeping and scheduling causing patient wait times</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Solution:</span> <span class="detail-text">Digital patient management with automated scheduling and secure records</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Result:</span> <span class="detail-text">Improved patient experience and operational efficiency</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">📱</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Mobile App for Field Services</h3>
+                        <p class="project-description">
+                            Built a mobile application for field service technicians to manage work orders, track inventory, and communicate with dispatch in real-time.
+                        </p>
+                        <div class="project-metrics">
+                            <span class="metric-badge">35% Faster Response</span>
+                            <span class="metric-badge">Real-time Updates</span>
+                            <span class="metric-badge">Offline Support</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-detail">
+                                <span class="detail-label">Challenge:</span> <span class="detail-text">Field technicians using paper forms and manual communication</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Solution:</span> <span class="detail-text">Mobile app with offline capabilities and real-time synchronization</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Result:</span> <span class="detail-text">Improved service delivery and customer satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🔧</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Inventory Management System</h3>
+                        <p class="project-description">
+                            Designed an intelligent inventory management system with predictive analytics for a distribution company, optimizing stock levels and reducing waste.
+                        </p>
+                        <div class="project-metrics">
+                            <span class="metric-badge">20% Inventory Reduction</span>
+                            <span class="metric-badge">95% Accuracy</span>
+                            <span class="metric-badge">Predictive Analytics</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-detail">
+                                <span class="detail-label">Challenge:</span> <span class="detail-text">Overstocking and stockouts due to manual inventory tracking</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Solution:</span> <span class="detail-text">Smart inventory system with predictive demand forecasting</span>
+                            </div>
+                            <div class="project-detail">
+                                <span class="detail-label">Result:</span> <span class="detail-text">Optimized inventory levels and reduced carrying costs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Latest Insights</div>
+                <h2 class="section-title">Blog & Articles</h2>
+                <p class="section-subtitle">
+                    Thoughts on technology, business development, and digital transformation
+                </p>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">📝</div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">September 15, 2025</span>
+                            <span class="blog-category">Digital Transformation</span>
+                        </div>
+                        <h3 class="blog-title">Digital Transformation in Saudi Arabia: Opportunities and Challenges</h3>
+                        <p class="blog-excerpt">
+                            Exploring the current state of digital transformation initiatives across Saudi businesses and the key factors driving success in the region's evolving tech landscape...
+                        </p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">⚡</div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">September 10, 2025</span>
+                            <span class="blog-category">Technical</span>
+                        </div>
+                        <h3 class="blog-title">Building Scalable ERP Solutions with Modern Technologies</h3>
+                        <p class="blog-excerpt">
+                            A deep dive into the technologies and architectural patterns that make ERP systems scalable, maintainable, and future-proof for growing businesses...
+                        </p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">🚀</div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">September 5, 2025</span>
+                            <span class="blog-category">Business Strategy</span>
+                        </div>
+                        <h3 class="blog-title">The Future of Business Development in the GCC</h3>
+                        <p class="blog-excerpt">
+                            How technology is reshaping business development practices and what companies need to know to stay competitive in the rapidly evolving GCC market...
+                        </p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Work Together</div>
+                <h2 class="section-title">Ready to Build Something Great?</h2>
+                <p class="section-subtitle">
+                    Let's discuss your technical challenges and how I can help lead your development team or build your next enterprise system
+                </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <h3>Discuss Your Technical Project</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-input" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Company</label>
+                            <input type="text" class="form-input" placeholder="Your company (optional)">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-input form-textarea" placeholder="Describe your technical project, system requirements, or development challenges..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>ahmed@barabuod.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+966 XXX XXX XXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Riyadh, Saudi Arabia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <h4>Response Time</h4>
+                            <p>Within 24 hours</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="LinkedIn">💼</a>
+                        <a href="#" class="social-link" title="GitHub">💻</a>
+                        <a href="#" class="social-link" title="YouTube">📺</a>
+                        <a href="#" class="social-link" title="Twitter">🐦</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Ahmed Barabuod</h4>
+                    <p>Senior Software Developer & IT Manager specializing in enterprise systems, team leadership, and scalable architecture for growing tech companies.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technical Services</h4>
+                    <p><a href="#services">Enterprise Web Apps</a></p>
+                    <p><a href="#services">Custom ERP Systems</a></p>
+                    <p><a href="#services">System Architecture</a></p>
+                    <p><a href="#services">Technical Leadership</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><a href="#contact">Get in Touch</a></p>
+                    <p><a href="#blog">Latest Articles</a></p>
+                    <p><a href="#projects">Success Stories</a></p>
+                    <p><a href="mailto:ahmed@barabuod.com">Direct Email</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ahmed Barabuod. Built with passion in Saudi Arabia. Helping businesses grow worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll progress
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.textContent = 'Message Sent! ✓';
+                submitBtn.style.background = var('--accent-green');
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.disabled = false;
+                    e.target.reset();
+                }, 2000);
+            }, 1000);
+        });
+
+        // Enhanced hover effects
+        document.querySelectorAll('.service-card, .project-card, .blog-card, .contact-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
