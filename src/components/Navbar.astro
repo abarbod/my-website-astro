@@ -1,0 +1,92 @@
+---
+import { useTranslations, navHref, localizePath, unlocalizePath, isLocalizedRoute, brandName, type Lang } from "../i18n/ui";
+
+interface Props { lang?: Lang; }
+const { lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+const name = brandName(lang);
+
+const path = Astro.url.pathname;
+const basePath = unlocalizePath(path);
+const isActive = (href: string) => path === href || path.startsWith(href + "/");
+
+const items = [
+  { key: "nav.services", href: "/services" },
+  { key: "nav.projects", href: "/projects" },
+  { key: "nav.blog", href: "/blog" },
+  { key: "nav.about", href: "/about" },
+  { key: "nav.contact", href: "/contact" },
+] as const;
+
+const links = items.map((i) => {
+  const href = navHref(i.href, lang);
+  return { label: t(i.key), href, active: isActive(href) };
+});
+
+// Language switcher: counterpart page if it exists in the other locale, else its home.
+const otherLang: Lang = lang === "ar" ? "en" : "ar";
+const otherHref = isLocalizedRoute(basePath) ? localizePath(basePath, otherLang) : localizePath("/", otherLang);
+const otherLabel = otherLang === "ar" ? "العربية" : "English";
+const home = localizePath("/", lang);
+---
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
+    <a href={home} class="text-lg font-bold text-secondary">{name}</a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          aria-current={l.active ? "page" : undefined}
+          class={`hover:text-primary transition ${l.active ? "text-primary font-medium" : ""}`}
+        >{l.label}</a>
+      ))}
+      <a href={otherHref} class="ms-2 px-3 py-1 rounded-full border border-slate-300 text-slate-700 hover:border-primary hover:text-primary transition" hreflang={otherLang}>{otherLabel}</a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      id="nav-toggle"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 text-secondary"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg class="w-6 h-6" id="icon-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg class="w-6 h-6 hidden" id="icon-close" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white">
+    <div class="px-5 py-3 flex flex-col">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          aria-current={l.active ? "page" : undefined}
+          class={`py-2.5 text-base border-b border-slate-100 ${l.active ? "text-primary font-medium" : "text-slate-700"}`}
+        >{l.label}</a>
+      ))}
+      <a href={otherHref} class="py-2.5 text-base text-primary font-medium" hreflang={otherLang}>{otherLabel}</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    iconOpen?.classList.toggle("hidden", isOpen);
+    iconClose?.classList.toggle("hidden", !isOpen);
+  });
+</script>
