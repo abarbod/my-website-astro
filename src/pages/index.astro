@@ -1,11 +1,28 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Home from "../components/Home.astro";
+import { SITE_URL, PERSON } from "../consts";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: `${PERSON.name} — ERP, Cloud & SaaS Consulting`,
+  url: SITE_URL,
+  areaServed: "Saudi Arabia",
+  founder: { "@type": "Person", name: PERSON.name },
+  knowsAbout: PERSON.knowsAbout,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Riyadh",
+    addressCountry: "Saudi Arabia",
+  },
+};
 ---
-
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  lang="en"
+  localized
+  description="Ahmed Barabbud builds ERP, cloud, and SaaS systems for Saudi businesses — Odoo, ZATCA Phase 2 e-invoicing, custom software, and digital transformation. PMP-certified, Riyadh-based."
+  jsonLd={[serviceSchema]}
+>
+  <Home lang="en" />
+</BaseLayout>

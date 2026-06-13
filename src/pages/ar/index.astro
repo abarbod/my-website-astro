@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Home from "../../components/Home.astro";
+import { SITE_URL, PERSON } from "../../consts";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: `${PERSON.name}، استشارات أنظمة ERP والسحابة وبرمجيات SaaS`,
+  url: `${SITE_URL}/ar`,
+  areaServed: "Saudi Arabia",
+  founder: { "@type": "Person", name: PERSON.name },
+  knowsAbout: PERSON.knowsAbout,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Riyadh",
+    addressCountry: "Saudi Arabia",
+  },
+};
+---
+<BaseLayout
+  lang="ar"
+  localized
+  title="أنظمة ERP والسحابة وبرمجيات SaaS للأعمال السعودية"
+  description="يبني أحمد باربود أنظمة ERP والسحابة وبرمجيات SaaS للشركات السعودية: أودو، والمرحلة الثانية لهيئة الزكاة، والبرمجيات المخصّصة، والتحول الرقمي. حاصل على PMP ومقيم في الرياض."
+  jsonLd={[serviceSchema]}
+>
+  <Home lang="ar" />
+</BaseLayout>
