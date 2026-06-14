@@ -1,0 +1,109 @@
+---
+import { PERSON, FORMSPREE_ID, BOOKING_URL } from "../consts";
+import { useTranslations, navHref, type Lang } from "../i18n/ui";
+
+interface Props { lang?: Lang; }
+const { lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+
+const isConfigured = FORMSPREE_ID !== "YOUR_FORM_ID" && FORMSPREE_ID.length > 0;
+const FORM_ENDPOINT = `https://formspree.io/f/${FORMSPREE_ID}`;
+const bookHref = BOOKING_URL || PERSON.whatsapp;
+---
+<section class="max-w-2xl mx-auto px-5 py-16">
+  <h1 class="text-3xl md:text-4xl font-bold">{t("contact.title")}</h1>
+  <p class="mt-3 text-slate-600">{t("contact.subtitle")}</p>
+
+  <!-- Immediate, always-working reach options -->
+  <div class="mt-7">
+    <p class="text-sm font-semibold text-slate-700">{t("contact.reachDirect")}</p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <a href={bookHref} class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary-dark transition font-medium">{t("cta.book")}</a>
+      <a href={PERSON.whatsapp} class="inline-flex items-center gap-2 bg-white border border-slate-300 px-6 py-3 rounded-lg hover:border-primary transition font-medium">{t("cta.whatsapp")}</a>
+      <a href={`mailto:${PERSON.email}`} class="inline-flex items-center gap-2 bg-white border border-slate-300 px-6 py-3 rounded-lg hover:border-primary transition font-medium">{PERSON.email}</a>
+    </div>
+  </div>
+
+  <p class="mt-10 text-sm font-semibold text-slate-700">{t("contact.orForm")}</p>
+  <form
+    id="contact-form"
+    action={FORM_ENDPOINT}
+    method="POST"
+    class="mt-3 space-y-4 bg-slate-50 p-6 rounded-xl border border-slate-200"
+    data-configured={String(isConfigured)}
+    data-email={PERSON.email}
+    data-msg-sending={t("contact.sending")}
+    data-msg-success={t("contact.success")}
+    data-msg-error={t("contact.error")}
+    data-msg-mailto={t("contact.mailtoOpening")}
+  >
+    <div>
+      <label for="name" class="block mb-1 text-sm font-medium text-slate-700">{t("contact.name")}</label>
+      <input id="name" type="text" name="name" required autocomplete="name" class="w-full border border-slate-300 rounded-lg p-2.5 focus:border-primary outline-none" />
+    </div>
+    <div>
+      <label for="email" class="block mb-1 text-sm font-medium text-slate-700">{t("contact.email")}</label>
+      <input id="email" type="email" name="email" required autocomplete="email" class="w-full border border-slate-300 rounded-lg p-2.5 focus:border-primary outline-none" />
+    </div>
+    <div>
+      <label for="message" class="block mb-1 text-sm font-medium text-slate-700">{t("contact.message")}</label>
+      <textarea id="message" name="message" rows="5" required class="w-full border border-slate-300 rounded-lg p-2.5 focus:border-primary outline-none"></textarea>
+    </div>
+    <button type="submit" class="bg-primary text-white px-6 py-2.5 rounded-lg hover:bg-primary-dark transition font-medium disabled:opacity-60">
+      {t("contact.send")}
+    </button>
+    <p id="form-status" role="status" aria-live="polite" class="text-sm"></p>
+    <p class="text-xs text-slate-400">
+      {t("contact.privacy")} <a href={navHref("/privacy", lang)} class="underline hover:text-primary">{t("nav.privacy")}</a>
+    </p>
+  </form>
+
+  <div class="mt-8 text-sm text-slate-600 space-y-2">
+    <p>
+      {t("contact.alsoOn")}
+      <a href={PERSON.sameAs[0]} class="text-primary hover:underline">LinkedIn</a> ·
+      <a href={PERSON.sameAs[1]} class="text-primary hover:underline">GitHub</a>.
+    </p>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status");
+  const button = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+  const d = form?.dataset ?? ({} as DOMStringMap);
+
+  const val = (n: string) =>
+    (form?.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // No Formspree key yet → compose a real email via the visitor's mail app.
+    if (d.configured !== "true") {
+      const subject = `New enquiry from ${val("name")}`;
+      const body = `Name: ${val("name")}\nEmail: ${val("email")}\n\n${val("message")}`;
+      if (status) { status.textContent = d.msgMailto ?? ""; status.className = "text-sm text-slate-500"; }
+      window.location.href = `mailto:${d.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    if (button) button.disabled = true;
+    if (status) { status.textContent = d.msgSending ?? ""; status.className = "text-sm text-slate-500"; }
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (res.ok) {
+        form.reset();
+        if (status) { status.textContent = d.msgSuccess ?? ""; status.className = "text-sm text-emerald-700"; }
+      } else { throw new Error("failed"); }
+    } catch {
+      if (status) { status.textContent = d.msgError ?? ""; status.className = "text-sm text-red-600"; }
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>

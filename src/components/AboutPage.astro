@@ -1,0 +1,62 @@
+---
+import { PERSON } from "../consts";
+import { useTranslations, navHref, type Lang } from "../i18n/ui";
+
+interface Props { lang?: Lang; }
+const { lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+const L = (p: string) => navHref(p, lang);
+
+const content = {
+  en: {
+    h1: "About Ahmed Barabbud",
+    paras: [
+      "I'm Ahmed Barabbud — an IT and ERP leader, software engineer, and PMP-certified consultant based in Riyadh. For more than eight years I've done three things that usually take three different people: I build the systems, I lead the delivery, and I advise the business on what to change. That's the whole point — I don't hand a strategy to someone else to build, and I don't write code without owning the result.",
+      "I didn't start at the top. I began in customer service, taught myself to code, moved into software development, and grew into running the entire digital and operational backbone of a scaling multi-branch group. Every step added scope: from fixing one process, to building one system, to owning the platform a whole business runs on.",
+      "At Mawan I led a digital transformation that replaced paper and spreadsheets with a custom, integrated ERP — and the numbers were real: 40% faster order processing, 30% higher production efficiency, and the backbone behind 120% revenue growth across an expansion into Riyadh, Jeddah, and the factory. Beyond a single project, I run delivery as a portfolio across the parent company, its sister companies, and a real-estate arm, with PMP discipline: clear scope, KPIs, RACI, and managed risk.",
+      "And I stay close to the work. I architected the hybrid cloud the group runs on, designed a fair workload-distribution algorithm for the factory floor, and built the Power BI dashboards leadership uses to decide. I've also shipped products of my own — SaaS for airline crew scheduling, restaurant ordering, and turning spreadsheets into secure APIs — so I know what it takes to build, launch, and run software, not just specify it.",
+      "What ties it together is a simple belief: companies rarely fail for lack of effort — they fail for lack of a system. My job is to find where the effort leaks, design the system that fixes it, and deliver it end to end.",
+    ],
+    workTitle: "What I work with",
+    work: "ERP and Odoo, Laravel and PHP, Python and FastAPI, PostgreSQL, TypeScript, multi-tenant SaaS, AWS and Oracle Cloud, Docker and Kubernetes, Power BI, and constraint optimization with OR-Tools.",
+    credTitle: "Credentials",
+    creds: ["PMP — Project Management Professional (PMI)", "Odoo ERP — setup, configuration & integration", "Bachelor's in Business Administration, Taibah University"],
+  },
+  ar: {
+    h1: "نبذة عن أحمد باربود",
+    paras: [
+      "أنا أحمد باربود، قائد تقنية معلومات وأنظمة مؤسسات، ومهندس برمجيات، ومستشار حاصل على PMP، مقيم في الرياض. على مدى أكثر من ٨ سنوات جمعت ثلاثة أدوار تتوزّع عادةً على ثلاثة أشخاص: أبني الأنظمة، وأقود تسليمها، وأستشير العمل في ما ينبغي تغييره. وهذا هو بيت القصيد؛ لا أُسلّم استراتيجية لغيري ليبنيها، ولا أكتب شيفرة دون أن أملك نتيجتها.",
+      "لم أبدأ من القمّة. بدأت في خدمة العملاء، وعلّمت نفسي البرمجة، وانتقلت إلى تطوير البرمجيات، حتى صرت أُدير العمود الفقري الرقمي والتشغيلي بالكامل لمجموعة متعددة الفروع آخذة في النمو. كل خطوة أضافت نطاقاً: من إصلاح عملية واحدة، إلى بناء نظام واحد، إلى امتلاك المنصّة التي يقوم عليها عمل بأكمله.",
+      "في مَوَان قُدت تحوّلاً رقمياً استبدل الورق وجداول البيانات بنظام ERP مخصّص ومتكامل، وكانت الأرقام حقيقية: معالجة أسرع للطلبات بنسبة ٤٠٪، وكفاءة إنتاج أعلى بنسبة ٣٠٪، والعمود الفقري وراء نمو في الإيرادات بنسبة ١٢٠٪ عبر توسّع شمل الرياض وجدة والمصنع. وأبعد من مشروع واحد، أُدير التسليم كمحفظة مشاريع تمتدّ من الشركة الأم إلى شركاتها الشقيقة وذراعها العقاري، بانضباط PMP: نطاق واضح، ومؤشرات أداء، وإطار RACI، ومخاطر مُدارة.",
+      "ولا أبتعد عن التنفيذ بيدي. صمّمت السحابة الهجينة التي تعمل عليها المجموعة، وخوارزمية توزّع العمل بعدالة في المصنع، ولوحات Power BI التي تعتمد عليها الإدارة في قراراتها. كما أطلقت منتجاتي الخاصّة: منصّات SaaS لجدولة أطقم الطيران، ولطلبات المطاعم، ولتحويل جداول البيانات إلى واجهات برمجية آمنة. لذا أعرف ما يتطلّبه بناء البرمجيات وإطلاقها وتشغيلها، لا وصفها فقط.",
+      "ويجمع هذا كله قناعة بسيطة: الشركات نادراً ما تفشل بسبب نقص الجهد، بل بسبب غياب النظام. ومهمّتي أن أجد أين يتسرّب الجهد، وأصمّم النظام الذي يعالجه، وأُسلّمه من البداية إلى النهاية.",
+    ],
+    workTitle: "ما أعمل به",
+    work: "أنظمة ERP وأودو، وLaravel وPHP، وPython وFastAPI، وPostgreSQL، وTypeScript، وحلول SaaS متعددة المستأجرين، وAWS وأوراكل كلاود، وDocker وKubernetes، وPower BI، وحلّ مسائل التحسين بالقيود باستخدام OR-Tools.",
+    credTitle: "المؤهلات",
+    creds: ["شهادة PMP لإدارة المشاريع (PMI)", "إعداد أودو ERP وتهيئته وتكامله", "بكالوريوس إدارة أعمال، جامعة طيبة"],
+  },
+}[lang];
+---
+<section class="max-w-3xl mx-auto px-5 py-16">
+  <h1 class="text-3xl md:text-4xl font-bold">{content.h1}</h1>
+
+  <div class="prose-content mt-6">
+    {content.paras.map((p) => <p>{p}</p>)}
+
+    <h2>{content.workTitle}</h2>
+    <p>{content.work}</p>
+
+    <h2>{content.credTitle}</h2>
+    <ul>
+      {content.creds.map((c) => <li>{c}</li>)}
+    </ul>
+  </div>
+
+  <div class="mt-8 flex flex-wrap gap-4 text-sm">
+    <a href={L("/resume")} class="text-primary hover:underline">{t("nav.resume")}</a>
+    <a href={PERSON.sameAs[0]} class="text-primary hover:underline">LinkedIn</a>
+    <a href={PERSON.sameAs[1]} class="text-primary hover:underline">GitHub</a>
+    <a href={L("/contact")} class="text-primary hover:underline">{t("nav.contact")}</a>
+  </div>
+</section>

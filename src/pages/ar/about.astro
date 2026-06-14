@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AboutPage from "../../components/AboutPage.astro";
+import { SITE_URL, PERSON } from "../../consts";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: { "@type": "Person", name: PERSON.name, jobTitle: PERSON.jobTitle, url: SITE_URL, sameAs: PERSON.sameAs },
+};
+---
+<BaseLayout
+  lang="ar"
+  localized
+  title="نبذة عني"
+  description="أحمد باربود قائد تقنية معلومات وأنظمة مؤسسات ومهندس برمجيات حاصل على PMP، مقيم في الرياض، يبني أنظمة ERP وبرمجيات SaaS وحلولاً متوافقة مع هيئة الزكاة للشركات السعودية."
+  type="profile"
+  jsonLd={[schema]}
+>
+  <AboutPage lang="ar" />
+</BaseLayout>
