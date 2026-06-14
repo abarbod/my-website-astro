@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServicesPage from "../components/ServicesPage.astro";
+import { SITE_URL, PERSON } from "../consts";
+import { SERVICES } from "../i18n/services";
+import { SERVICE_FAQS } from "../i18n/faqs";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: `${PERSON.name} — Consulting`,
+  url: `${SITE_URL}/services`,
+  areaServed: "Saudi Arabia",
+  founder: { "@type": "Person", name: PERSON.name },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: SERVICES.en.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: s.title, description: s.description },
+    })),
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: SERVICE_FAQS.en.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+<BaseLayout
+  lang="en"
+  localized
+  title="Services"
+  description="ERP & Odoo implementation, custom software & SaaS, digital transformation consulting, and ZATCA Phase 2 e-invoicing — for Saudi businesses. Riyadh-based, PMP-certified."
+  jsonLd={[schema, faqSchema]}
+>
+  <ServicesPage lang="en" />
+</BaseLayout>

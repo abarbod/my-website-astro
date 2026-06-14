@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ServicesPage from "../../components/ServicesPage.astro";
+import { SITE_URL, PERSON } from "../../consts";
+import { SERVICES } from "../../i18n/services";
+import { SERVICE_FAQS } from "../../i18n/faqs";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "ar",
+  mainEntity: SERVICE_FAQS.ar.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: `${PERSON.name}، استشارات`,
+  url: `${SITE_URL}/ar/services`,
+  areaServed: "Saudi Arabia",
+  founder: { "@type": "Person", name: PERSON.name },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: SERVICES.ar.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: s.title, description: s.description },
+    })),
+  },
+};
+---
+<BaseLayout
+  lang="ar"
+  localized
+  title="الخدمات"
+  description="تطبيق أنظمة ERP وأودو، وبرمجيات مخصّصة وحلول SaaS، واستشارات التحول الرقمي، والامتثال للمرحلة الثانية من هيئة الزكاة، للشركات السعودية. مقيم في الرياض وحاصل على PMP."
+  jsonLd={[schema, faqSchema]}
+>
+  <ServicesPage lang="ar" />
+</BaseLayout>
