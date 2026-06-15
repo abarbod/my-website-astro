@@ -1,0 +1,27 @@
+---
+import { useTranslations, navHref, type Lang } from "../i18n/ui";
+import { entryKey, type ProjectEntry } from "../lib/content";
+
+interface Props { project: ProjectEntry; lang: Lang; }
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await project.render();
+const cover = `/projects/${entryKey(project.slug)}.png`;
+---
+<article class="max-w-3xl mx-auto px-5 py-16">
+  <nav class="text-sm text-slate-400 mb-4"><a href={navHref("/projects", lang)} class="hover:text-primary">{t("projects.crumb")}</a> / {project.data.title}</nav>
+  <h1 class="text-3xl md:text-4xl font-bold">{project.data.title}</h1>
+  {project.data.stack && <p class="text-sm text-slate-400 mt-3">{project.data.stack.join(" · ")}</p>}
+  {project.data.outcome && <p class="text-primary font-medium mt-2">{project.data.outcome}</p>}
+  <div class="flex gap-4 mt-4 text-sm">
+    {project.data.link && <a href={project.data.link} class="text-primary hover:underline">{t("project.live")} →</a>}
+    {project.data.repo && <a href={project.data.repo} class="text-primary hover:underline">{t("project.github")} →</a>}
+  </div>
+  <img src={cover} alt={project.data.title} class="mt-8 w-full rounded-2xl border border-slate-200 shadow-sm" width="900" height="675" loading="lazy" />
+
+  <div class="prose-content mt-8"><Content /></div>
+
+  <div class="mt-12 border-t border-slate-200 pt-6">
+    <a href={navHref("/contact", lang)} class="inline-block bg-primary text-white px-5 py-2.5 rounded-lg hover:bg-primary-dark transition">{t("project.cta")}</a>
+  </div>
+</article>

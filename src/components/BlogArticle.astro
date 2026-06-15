@@ -1,0 +1,61 @@
+---
+import { SITE_URL, PERSON, PORTRAIT } from "../consts";
+import { useTranslations, navHref, brandName, type Lang } from "../i18n/ui";
+import { entryKey, type BlogEntry } from "../lib/content";
+
+interface Props { post: BlogEntry; lang: Lang; }
+const { post, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await post.render();
+
+const key = entryKey(post.slug);
+const dateLabel = new Date(post.data.date).toLocaleDateString(lang === "ar" ? "ar-SA" : "en-GB", {
+  day: "numeric", month: "long", year: "numeric",
+});
+---
+<article class="max-w-3xl mx-auto px-5 py-16">
+  <nav class="text-sm text-slate-400 mb-4"><a href={navHref("/blog", lang)} class="hover:text-primary">{t("blog.crumb")}</a> / {post.data.title}</nav>
+  <h1 class="text-3xl md:text-4xl font-bold">{post.data.title}</h1>
+  <p class="text-sm text-slate-400 mt-3">{t("blog.by")} {post.data.author} · {dateLabel}</p>
+
+  {post.data.summary && (
+    <div class="mt-6 bg-blue-50 border-s-4 border-primary rounded p-4">
+      <p class="text-sm font-semibold text-primary uppercase tracking-wide">{t("blog.inShort")}</p>
+      <p class="mt-1 text-slate-700">{post.data.summary}</p>
+    </div>
+  )}
+
+  <div class="prose-content mt-8"><Content /></div>
+
+  {post.data.faqs?.length && (
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold">{t("blog.faqTitle")}</h2>
+      <div class="mt-4 space-y-4">
+        {post.data.faqs.map((f) => (
+          <div class="border border-slate-200 rounded-lg p-4">
+            <h3 class="font-semibold">{f.q}</h3>
+            <p class="text-slate-600 mt-1">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Author card (E-E-A-T + personal brand) -->
+  <aside class="mt-12 border-t border-slate-200 pt-8 flex items-start gap-4">
+    {PORTRAIT.enabled && (
+      <img src={PORTRAIT.src} alt={brandName(lang)} class="w-16 h-16 rounded-full object-cover border border-slate-200 shrink-0" width="64" height="64" loading="lazy" />
+    )}
+    <div>
+      <p class="text-xs text-slate-400">{t("writing.by")}</p>
+      <p class="font-bold text-secondary">{brandName(lang)}</p>
+      <p class="mt-1 text-sm text-slate-600 leading-relaxed">{t("writing.authorBio")}</p>
+      <a href={navHref("/about", lang)} class="inline-block mt-2 text-sm text-primary font-medium hover:underline">{t("me.more")} →</a>
+    </div>
+  </aside>
+
+  <div class="mt-10 border border-slate-200 bg-blue-50 rounded-xl p-6 text-center">
+    <p class="font-semibold">{t("blog.needHelp")}</p>
+    <a href={navHref("/contact", lang)} class="inline-block mt-3 bg-primary text-white px-5 py-2.5 rounded-lg hover:bg-primary-dark transition">{t("cta.book")}</a>
+  </div>
+</article>
