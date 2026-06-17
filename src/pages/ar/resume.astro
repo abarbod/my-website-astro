@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ResumePage from "../../components/ResumePage.astro";
+import { SITE_URL, PERSON } from "../../consts";
+
+const resumeSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: PERSON.name,
+    jobTitle: PERSON.jobTitle,
+    url: SITE_URL,
+    email: `mailto:${PERSON.email}`,
+    telephone: PERSON.phone,
+    sameAs: PERSON.sameAs,
+  },
+};
+---
+<BaseLayout
+  lang="ar"
+  localized
+  title="السيرة الذاتية"
+  description="السيرة الذاتية لأحمد باربود، قائد تقنية معلومات وأنظمة مؤسسات ومهندس برمجيات حاصل على PMP في الرياض. أكثر من ٨ سنوات في تسليم أنظمة ERP وإدارة المشاريع والسحابة الهجينة والتحول الرقمي."
+  jsonLd={[resumeSchema]}
+>
+  <ResumePage lang="ar" />
+</BaseLayout>

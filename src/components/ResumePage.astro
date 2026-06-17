@@ -1,0 +1,122 @@
+---
+import { PERSON } from "../consts";
+import { type Lang } from "../i18n/ui";
+import { CV } from "../i18n/cv";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const cv = CV[lang];
+
+const labels = {
+  en: {
+    role: "IT Project Manager · ERP Delivery & Digital Transformation",
+    cert: "PMP® Certified (PMI, Cert. No. 4176300, valid Aug 2025 – Aug 2028)",
+    download: "Download PDF",
+    summary: "Professional Summary",
+    competencies: "Core Competencies",
+    experience: "Professional Experience",
+    projects: "Key Projects",
+    education: "Education",
+    certs: "Certifications",
+    languages: "Languages",
+  },
+  ar: {
+    role: "مدير مشاريع تقنية · تسليم أنظمة ERP والتحول الرقمي",
+    cert: "حاصل على PMP® (PMI، شهادة رقم 4176300، سارية أغسطس ٢٠٢٥ – أغسطس ٢٠٢٨)",
+    download: "تحميل PDF",
+    summary: "الملخّص المهني",
+    competencies: "الكفاءات الأساسية",
+    experience: "الخبرة المهنية",
+    projects: "أبرز المشاريع",
+    education: "التعليم",
+    certs: "الشهادات",
+    languages: "اللغات",
+  },
+}[lang];
+---
+<section class="max-w-3xl mx-auto px-5 py-12 print-tight">
+  <!-- Header -->
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <h1 class="text-3xl md:text-4xl font-bold">{PERSON.name}</h1>
+      <p class="text-primary font-medium mt-1">{labels.role}</p>
+      <p class="text-sm text-slate-500 mt-2">
+        {lang === "ar" ? "الرياض، السعودية" : "Riyadh, KSA"} ·
+        <a href={`mailto:${PERSON.email}`} class="hover:underline">{PERSON.email}</a> ·
+        {PERSON.phone}
+      </p>
+      <p class="text-sm text-slate-500 mt-0.5">{labels.cert}</p>
+    </div>
+    <button onclick="window.print()" class="no-print bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-dark transition">
+      {labels.download}
+    </button>
+  </div>
+
+  <!-- Summary -->
+  <div class="mt-8">
+    <h2 class="text-lg font-bold border-b border-slate-200 pb-1">{labels.summary}</h2>
+    <p class="mt-3 text-slate-700 leading-relaxed">{cv.summary}</p>
+  </div>
+
+  <!-- Competencies: PM + admin -->
+  <div class="mt-8">
+    <h2 class="text-lg font-bold border-b border-slate-200 pb-1">{labels.competencies}</h2>
+    <div class="mt-3 grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+      <div>
+        <p class="font-semibold text-secondary">{cv.pmTitle}</p>
+        <ul class="mt-1 list-disc ps-5 text-slate-600 space-y-1">{cv.pm.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <p class="font-semibold text-secondary">{cv.adminTitle}</p>
+        <ul class="mt-1 list-disc ps-5 text-slate-600 space-y-1">{cv.admin.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <div class="mt-8">
+    <h2 class="text-lg font-bold border-b border-slate-200 pb-1">{labels.experience}</h2>
+    <div class="mt-4 space-y-6">
+      {cv.roles.map((r) => (
+        <div>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h3 class="font-semibold text-secondary">{r.title} — {r.org}</h3>
+            <span class="text-xs text-slate-400">{r.dates}</span>
+          </div>
+          <ul class="mt-2 list-disc ps-5 text-sm text-slate-600 space-y-1">
+            {r.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Key projects -->
+  <div class="mt-8">
+    <h2 class="text-lg font-bold border-b border-slate-200 pb-1">{labels.projects}</h2>
+    <ul class="mt-3 list-disc ps-5 text-sm text-slate-600 space-y-1">
+      {cv.projects.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+
+  <!-- Education + Certs -->
+  <div class="mt-8 grid sm:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-lg font-bold border-b border-slate-200 pb-1">{labels.education}</h2>
+      <p class="mt-3 text-sm text-slate-700">{cv.education}</p>
+      <p class="text-sm text-slate-500">{cv.educationSchool}</p>
+    </div>
+    <div>
+      <h2 class="text-lg font-bold border-b border-slate-200 pb-1">{labels.certs}</h2>
+      <ul class="mt-3 text-sm text-slate-700 space-y-1">
+        {cv.certs.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Languages -->
+  <div class="mt-8">
+    <h2 class="text-lg font-bold border-b border-slate-200 pb-1">{labels.languages}</h2>
+    <p class="mt-3 text-sm text-slate-700">{cv.languages}</p>
+  </div>
+</section>

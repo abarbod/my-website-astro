@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResumePage from "../components/ResumePage.astro";
+import { SITE_URL, PERSON } from "../consts";
+
+const resumeSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: PERSON.name,
+    jobTitle: PERSON.jobTitle,
+    url: SITE_URL,
+    email: `mailto:${PERSON.email}`,
+    telephone: PERSON.phone,
+    sameAs: PERSON.sameAs,
+  },
+};
+---
+<BaseLayout
+  lang="en"
+  localized
+  title="Résumé"
+  description="Résumé of Ahmed Barabbud — PMP-certified IT & ERP leader and software engineer in Riyadh. 8+ years across ERP delivery, project management, hybrid cloud, and digital transformation."
+  jsonLd={[resumeSchema]}
+>
+  <ResumePage lang="en" />
+</BaseLayout>
