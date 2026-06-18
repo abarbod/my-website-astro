@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PERSON } from "../consts";
+---
+<BaseLayout title="404" description="Page not found." noindex>
+  <section class="max-w-xl mx-auto px-5 py-28 text-center">
+    <p class="text-7xl font-bold text-gradient">404</p>
+
+    <div data-en>
+      <h1 class="mt-6 text-2xl md:text-3xl font-bold">This page doesn't exist</h1>
+      <p class="mt-3 text-slate-600">The link may be broken or the page moved. Let's get you back on track.</p>
+      <div class="mt-8 flex flex-wrap gap-3 justify-center">
+        <a href="/" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary-dark transition font-medium">Home</a>
+        <a href="/projects" class="border border-slate-300 px-6 py-3 rounded-lg hover:border-primary transition font-medium">See my work</a>
+        <a href="/contact" class="border border-slate-300 px-6 py-3 rounded-lg hover:border-primary transition font-medium">Get in touch</a>
+      </div>
+    </div>
+
+    <div data-ar dir="rtl" hidden>
+      <h1 class="mt-6 text-2xl md:text-3xl font-bold">هذه الصفحة غير موجودة</h1>
+      <p class="mt-3 text-slate-600">قد يكون الرابط معطوباً أو نُقلت الصفحة. لنُعِدك إلى المسار الصحيح.</p>
+      <div class="mt-8 flex flex-wrap gap-3 justify-center">
+        <a href="/ar" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary-dark transition font-medium">الرئيسية</a>
+        <a href="/ar/projects" class="border border-slate-300 px-6 py-3 rounded-lg hover:border-primary transition font-medium">شاهد أعمالي</a>
+        <a href="/ar/contact" class="border border-slate-300 px-6 py-3 rounded-lg hover:border-primary transition font-medium">تواصل معي</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Show the Arabic block when the visitor hit an /ar/... URL.
+    if (location.pathname.startsWith("/ar")) {
+      document.querySelector("[data-en]")?.setAttribute("hidden", "");
+      document.querySelector("[data-ar]")?.removeAttribute("hidden");
+      document.documentElement.lang = "ar";
+      document.documentElement.dir = "rtl";
+    }
+  </script>
+</BaseLayout>

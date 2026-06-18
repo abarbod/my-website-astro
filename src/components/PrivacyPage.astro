@@ -1,0 +1,57 @@
+---
+import { PERSON } from "../consts";
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang?: Lang; }
+const { lang = "en" } = Astro.props;
+
+const en = {
+  title: "Privacy Policy",
+  updated: "Last updated: 18 June 2026",
+  sections: [
+    ["", `This website (ahmedbarabbud.com) belongs to ${PERSON.name}, an independent IT and ERP consultant based in Riyadh, Saudi Arabia. This policy explains what personal data the site handles and how I look after it.`],
+    ["What I collect", "The site is a simple brochure site. The only personal data I collect is what you send through the contact form: your name, your email address, and your message. I do not ask for anything else."],
+    ["Why I collect it", "I use this information for one purpose: to read your enquiry and reply to you. I do not use it for marketing, and I never sell your data to anyone."],
+    ["Legal basis", "I rely on your consent. When you fill in the contact form and submit it, you are choosing to share your details so I can respond."],
+    ["Who it is shared with", "To run the site I use a small number of trusted providers: a form service to receive your message, an email service to read and reply, and privacy-friendly analytics to understand visitor numbers. These providers process data only on my behalf. Your data is never sold or shared for advertising."],
+    ["How long I keep it", "I keep your message and contact details only as long as I need them to answer you and handle any related work. After that, I delete them."],
+    ["Analytics and cookies", "Any analytics I use are anonymous and privacy-friendly: no cross-site tracking, no profile of you, and no advertising cookies. The site uses no cookies beyond what is essential to function."],
+    ["Your rights", "Under Saudi Arabia's Personal Data Protection Law (PDPL), you have the right to access your data, correct it, or ask me to delete it. To exercise any of these rights, just email me."],
+    ["Contact", `Email: ${PERSON.email}`],
+  ],
+  note: "This page is general information, not legal advice; it should be reviewed by a qualified professional before being relied upon.",
+};
+
+const ar = {
+  title: "سياسة الخصوصية",
+  updated: "آخر تحديث: ١٨ يونيو ٢٠٢٦",
+  sections: [
+    ["", `هذا الموقع (ahmedbarabbud.com) يخصّ ${PERSON.nameAr}، مستشاراً مستقلاً في تقنية المعلومات وأنظمة المؤسسات، ومقرّه الرياض في المملكة العربية السعودية. توضّح هذه السياسة البيانات الشخصية التي يتعامل معها الموقع، وكيف أحافظ عليها.`],
+    ["ما الذي أجمعه", "الموقع تعريفي بسيط. البيانات الشخصية الوحيدة التي أجمعها هي ما ترسله عبر نموذج التواصل: اسمك، وبريدك الإلكتروني، ورسالتك. لا أطلب شيئاً غير ذلك."],
+    ["لماذا أجمعها", "أستخدم هذه المعلومات لغرض واحد: قراءة استفسارك والردّ عليك. لا أستخدمها في التسويق، ولا أبيع بياناتك لأي جهة."],
+    ["الأساس النظامي", "أعتمد على موافقتك. حين تعبّئ نموذج التواصل وترسله، فأنت تختار مشاركة بياناتك حتى أتمكّن من الردّ عليك."],
+    ["مع من تُشارَك", "لتشغيل الموقع أستعين بعدد قليل من مزوّدي الخدمة الموثوقين: خدمة نماذج لاستقبال رسالتك، وخدمة بريد لقراءتها والردّ عليك، وتحليلات تحترم الخصوصية لمعرفة عدد الزوّار. هؤلاء يعالجون البيانات نيابةً عني فقط. ولا تُباع بياناتك أو تُشارَك لأغراض الإعلانات أبداً."],
+    ["مدّة الاحتفاظ بها", "أحتفظ برسالتك وبيانات تواصلك بالقدر الذي أحتاجه للردّ عليك وإنجاز ما يتّصل بذلك من عمل، ثم أحذفها."],
+    ["التحليلات وملفات الارتباط", "أي تحليلات أستخدمها مجهولة المصدر وتحترم الخصوصية: لا تتبّع عبر المواقع، ولا ملفّ شخصي عنك، ولا ملفات ارتباط إعلانية. ولا يستخدم الموقع أي ملفات ارتباط سوى الضروري لعمله."],
+    ["حقوقك", "بموجب نظام حماية البيانات الشخصية في المملكة العربية السعودية، لك الحق في الاطّلاع على بياناتك، أو تصحيحها، أو طلب حذفها. ولممارسة أي من هذه الحقوق، تكفي رسالة على بريدي."],
+    ["التواصل", `البريد الإلكتروني: ${PERSON.email}`],
+  ],
+  note: "هذه الصفحة معلومات عامة وليست استشارة قانونية، ويُفضّل أن يراجعها مختصّ قبل الاعتماد عليها.",
+};
+
+const c = lang === "ar" ? ar : en;
+---
+<section class="max-w-3xl mx-auto px-5 py-16">
+  <h1 class="text-3xl md:text-4xl font-bold">{c.title}</h1>
+  <p class="mt-2 text-sm text-slate-400">{c.updated}</p>
+
+  <div class="prose-content mt-8">
+    {c.sections.map(([h, p]) => (
+      <>
+        {h && <h2>{h}</h2>}
+        <p>{p}</p>
+      </>
+    ))}
+    <p class="text-sm text-slate-500 mt-8 border-t border-slate-200 pt-4">{c.note}</p>
+  </div>
+</section>
